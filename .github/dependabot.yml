@@ -12,3 +12,7 @@ updates:
   - package-ecosystem: docker-compose
     directory: /
     schedule: { interval: monthly }
+    ignore:
+      # A new major version cannot read the old data files; it needs a planned upgrade
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]
