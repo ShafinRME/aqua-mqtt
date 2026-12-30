@@ -1,0 +1,12 @@
+.demo-bar { display: grid; gap: 8px; padding: 12px 24px; color: var(--panel); background: var(--ink); }
+.demo-bar a { color: inherit; }
+.demo-problems { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.demo-bar button { color: inherit; background: none; border-color: var(--quiet); }
+.demo-bar button:hover { border-color: var(--panel); }
+.demo-bar button[aria-pressed="true"] { color: var(--ink); background: var(--panel); }
+.demo-bar :focus-visible { outline-color: var(--panel); }
+/* The demo has no login */
+header .user, header > button { display: none; }
+@media (max-width: 820px) {
+  .demo-bar { padding-inline: 14px; }
+}

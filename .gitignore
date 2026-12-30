@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dist-demo/
+.next/
+coverage/
+*.log
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+infra/mosquitto/generated/
+firmware/esp32/include/secrets.h
+# Compiled firmware contains the device password
+firmware/esp32/build/
+.pio/
+*.pem
+*.key
+*.crt

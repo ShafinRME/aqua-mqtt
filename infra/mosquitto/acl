@@ -1,0 +1,15 @@
+# Topic layout: aquamqtt/v1/<site>/<device>/<channel>
+# Anything not allowed here is denied.
+
+# `pnpm run setup` adds rules for each device in infra/devices.json, for its own site only.
+
+# Backend: reads all device data and sends commands. It cannot fake telemetry.
+user svc-backend
+topic read aquamqtt/v1/+/+/telemetry
+topic read aquamqtt/v1/+/+/status
+topic read aquamqtt/v1/+/+/ack
+topic write aquamqtt/v1/+/+/command
+
+# Docker health check only
+user svc-health
+topic read $SYS/broker/uptime

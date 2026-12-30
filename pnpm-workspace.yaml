@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# esbuild works without its install script
+ignoredBuiltDependencies:
+  - esbuild
+
+# modbus-serial needs this only for serial cables; the gateway uses the network
+ignoredOptionalDependencies:
+  - serialport

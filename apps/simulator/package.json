@@ -1,0 +1,10 @@
+{
+  "name": "@aqua/simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@aqua/contracts": "workspace:*",
+    "@aqua/device-client": "workspace:*"
+  }
+}

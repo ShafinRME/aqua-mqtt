@@ -1,0 +1,49 @@
+{
+  "name": "aqua-mqtt",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Industrial water monitoring over MQTT with simulated ESP32 devices",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.33.1",
+  "scripts": {
+    "start": "node --env-file=.env --import tsx scripts/start.ts",
+    "setup": "node scripts/setup.mjs",
+    "up": "docker compose up -d --wait",
+    "down": "docker compose down",
+    "logs": "docker compose logs -f --tail 50",
+    "test:infra": "node --env-file=.env --test --test-force-exit tests/infra/*.test.mjs",
+    "simulate": "node --env-file=.env --import tsx apps/simulator/src/main.ts",
+    "meter": "node --env-file=.env --import tsx apps/meter/src/main.ts",
+    "gateway": "node --env-file=.env --import tsx apps/gateway/src/main.ts",
+    "migrate": "node --env-file=.env --import tsx apps/backend/src/migrate.ts",
+    "backend": "pnpm run dashboard:build && node --env-file=.env --import tsx apps/backend/src/main.ts",
+    "watch": "node --env-file=.env --import tsx scripts/watch.ts",
+    "typecheck": "tsc && tsc -p apps/dashboard",
+    "test:unit": "node --import tsx --test packages/*/test/*.test.ts apps/*/test/*.test.ts",
+    "test:e2e": "node --env-file=.env --import tsx --test --test-force-exit tests/e2e/*.test.ts",
+    "test": "pnpm typecheck && pnpm test:unit && pnpm test:firmware && pnpm test:infra && pnpm test:e2e",
+    "fw:build": "node scripts/build-firmware.mjs",
+    "test:firmware": "node --import tsx --test tests/firmware/*.test.ts",
+    "user:add": "node --env-file=.env --import tsx apps/backend/src/add-user.ts",
+    "dashboard:build": "vite build apps/dashboard --logLevel warn",
+    "demo:build": "vite build apps/dashboard --mode demo --outDir dist-demo --base ./ --logLevel warn",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "test:failure": "node --env-file=.env --import tsx --test --test-force-exit tests/failure/*.test.ts"
+  },
+  "devDependencies": {
+    "@aqua/contracts": "workspace:*",
+    "@aqua/device-client": "workspace:*",
+    "@peculiar/x509": "^3.1.1",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.15.0",
+    "mqtt": "^5.18.1",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}

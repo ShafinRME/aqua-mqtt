@@ -1,0 +1,6 @@
+[
+  { "id": "sim-well-01", "site": "demo-site" },
+  { "id": "sim-well-02", "site": "demo-site" },
+  { "id": "esp32-well-01", "site": "demo-site" },
+  { "id": "meter-01", "site": "demo-site" }
+]

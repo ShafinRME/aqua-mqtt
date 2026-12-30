@@ -1,0 +1,193 @@
+/* Control-room style: grey and quiet while all is normal, so red means "act now".
+   B612 is a typeface made for aircraft cockpit screens. */
+:root {
+  --page: #d3d9dd;
+  --panel: #e9edef;
+  --edge: #b3bdc4;
+  --ink: #15242d;
+  --quiet: #475862;
+  --normal: #9fb4c1;
+  --trace: #1b5b86;
+  --alarm: #b3201a;
+  color-scheme: light;
+  font: 400 15px/1.45 "B612", sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+* { box-sizing: border-box; margin: 0; }
+h1 { font-size: 19px; }
+h2 { font-size: 19px; }
+h3 { font-size: 16px; }
+h4 { margin-top: 12px; font-size: 14px; }
+button, input { font: inherit; color: inherit; }
+button {
+  padding: 6px 12px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--quiet); }
+button:disabled { cursor: progress; opacity: 0.7; }
+:focus-visible { outline: 3px solid var(--trace); outline-offset: 2px; }
+.unit { font-weight: 400; font-size: 13px; color: var(--quiet); }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 10px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--edge);
+}
+.site, .user { color: var(--quiet); }
+nav { display: flex; gap: 4px; }
+nav a { padding: 6px 12px; color: inherit; text-decoration: none; border-bottom: 3px solid transparent; }
+nav a:hover { border-color: var(--edge); }
+nav a[aria-current] { font-weight: 700; border-color: var(--trace); }
+.count { margin-left: 7px; padding: 1px 8px; font-size: 13px; font-weight: 700; color: var(--panel); background: var(--quiet); border-radius: 10px; }
+.count.unseen { background: var(--alarm); }
+.link-state { margin-left: auto; }
+.link-state.broken { color: var(--alarm); font-weight: 700; }
+main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 48px; }
+.banner { margin-bottom: 16px; padding: 10px 14px; background: var(--panel); border-left: 5px solid var(--alarm); }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 10px; }
+.quiet { color: var(--quiet); }
+
+.wells { padding: 0; list-style: none; border: 1px solid var(--edge); background: var(--panel); }
+.well { display: grid; grid-template-columns: 250px 1fr; }
+.well + .well { border-top: 1px solid var(--edge); }
+.well.selected { box-shadow: inset 5px 0 0 var(--trace); }
+.well-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 16px 12px 20px;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+.well-name:hover strong { text-decoration: underline; }
+.well-name:focus-visible { outline-offset: -3px; }
+.age { font-size: 13px; color: var(--quiet); }
+.alarm-tag { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--alarm); }
+.alarm-tag svg { fill: currentColor; }
+
+.gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 12px 24px 8px 8px; }
+.gauges.old .gauge-value, .gauges.old .scale, .gauges.old .pointer { opacity: 0.45; }
+.gauge-name { font-size: 13px; color: var(--quiet); }
+.gauge-value { font-size: 24px; line-height: 1.25; font-weight: 700; font-variant-numeric: tabular-nums; }
+.scale-box { position: relative; }
+.scale { display: block; width: 100%; height: 14px; }
+.scale-all { fill: #c7d0d5; }
+.scale-normal { fill: var(--normal); }
+.pointer {
+  position: absolute;
+  top: -4px;
+  width: 12px;
+  height: 11px;
+  margin-left: -6px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: left 0.4s;
+}
+.in-alarm .gauge-value { color: var(--alarm); }
+.in-alarm .pointer { background: var(--alarm); }
+.gauge-alarm { display: flex; gap: 12px; min-height: 24px; padding-top: 3px; font-size: 13px; }
+
+.meters { margin-top: 22px; }
+.meters h2 { margin-bottom: 10px; }
+.selected-well { margin-top: 28px; }
+.device { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px; background: var(--panel); border: 1px solid var(--edge); }
+.device > section { padding: 14px 20px 16px; }
+.device > section + section { border-left: 1px solid var(--edge); }
+.control { display: grid; grid-template-columns: 60px 110px 1fr; align-items: center; min-height: 46px; }
+.control button { justify-self: start; min-width: 118px; }
+.confirm { display: flex; flex-wrap: wrap; gap: 8px; }
+button.main { font-weight: 700; color: #fff; background: var(--trace); border-color: var(--trace); }
+.device .form-error { min-height: 0; margin: 4px 0; }
+.device .note { margin: 14px 0 0; }
+.log { margin-top: 10px; padding: 8px 0 0; font-size: 14px; list-style: none; border-top: 1px solid var(--edge); }
+.log li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 3px 0; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 5px 16px; margin-top: 8px; }
+dt { color: var(--quiet); }
+dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+.alarms { padding: 0; list-style: none; background: var(--panel); border: 1px solid var(--edge); }
+.alarms li { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; align-items: center; gap: 6px 20px; padding: 12px 20px; }
+.alarms li + li { border-top: 1px solid var(--edge); }
+.alarm-what { display: flex; flex-direction: column; }
+.alarm-seen { justify-self: end; text-align: right; }
+.empty { padding: 28px 20px; background: var(--panel); border: 1px solid var(--edge); }
+
+.trends { min-height: 620px; margin-top: 22px; }
+.note { max-width: 75ch; margin-bottom: 10px; color: var(--quiet); }
+.choices { display: flex; margin-left: auto; }
+.choices button { border-radius: 0; margin-left: -1px; }
+.choices button:first-child { border-radius: 3px 0 0 3px; }
+.choices button:last-child { border-radius: 0 3px 3px 0; }
+.choices button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+.trend { background: var(--panel); border: 1px solid var(--edge); }
+.trend + .trend { border-top: 0; }
+figcaption { padding: 10px 16px 0; font-weight: 700; }
+.plot { position: relative; height: 168px; touch-action: pan-y; }
+.plot:focus-visible { outline-offset: -3px; }
+.plot svg { display: block; }
+.plot text { font-size: 12px; fill: var(--quiet); font-variant-numeric: tabular-nums; }
+.grid { stroke: #cfd7db; }
+.limit { stroke: var(--quiet); }
+.plot .limit-label { fill: var(--ink); stroke: var(--panel); stroke-width: 4px; paint-order: stroke; }
+.line { fill: none; stroke: var(--trace); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.line.out { stroke: var(--alarm); }
+.spread { fill: var(--trace); fill-opacity: 0.16; }
+.cursor { stroke: var(--ink); }
+.marker { fill: var(--ink); stroke: var(--panel); stroke-width: 2; }
+.tooltip {
+  position: absolute;
+  top: -26px;
+  padding: 4px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--panel);
+  background: var(--ink);
+  border-radius: 3px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.no-data { padding: 56px 16px; text-align: center; color: var(--quiet); }
+
+.table-box { max-height: 480px; overflow: auto; background: var(--panel); border: 1px solid var(--edge); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 16px; text-align: right; font-weight: 400; border-bottom: 1px solid #cfd7db; }
+th:first-child { text-align: left; }
+thead th { position: sticky; top: 0; font-weight: 700; background: var(--panel); }
+
+.login { max-width: 380px; margin-top: 12vh; padding: 28px; background: var(--panel); border: 1px solid var(--edge); }
+.login h1 { font-size: 26px; }
+.login form { display: grid; margin-top: 20px; }
+.login label { margin-bottom: 4px; }
+.login input { margin-bottom: 14px; padding: 9px 11px; background: #fff; border: 1px solid var(--quiet); border-radius: 3px; }
+.login button { padding: 10px; font-weight: 700; color: #fff; background: var(--trace); border-color: var(--trace); }
+.form-error { min-height: 24px; margin-bottom: 8px; color: var(--alarm); }
+
+@media (max-width: 820px) {
+  header, main { padding-inline: 14px; }
+  .well { grid-template-columns: 1fr; }
+  .well-name { padding-bottom: 4px; }
+  .gauges { gap: 14px; padding: 4px 16px 8px 20px; }
+  .gauge-value { font-size: 19px; }
+  .choices { margin-left: 0; }
+  nav { order: 1; width: 100%; }
+  .device, .alarms li { grid-template-columns: 1fr; }
+  .device > section + section { border-top: 1px solid var(--edge); border-left: 0; }
+  .alarm-seen { justify-self: start; text-align: left; }
+  button { min-height: 44px; }
+  .well-name { min-height: 0; }
+  .choices { width: 100%; }
+  .choices button { flex: 1; padding-inline: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pointer { transition: none; }
+}

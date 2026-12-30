@@ -1,0 +1,65 @@
+name: aqua-mqtt
+
+x-common: &common
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  mosquitto:
+    <<: *common
+    image: eclipse-mosquitto:2.0.22
+    user: "1883:1883"
+    entrypoint: ["/bin/sh", "/config/start.sh"]
+    read_only: true
+    cap_drop: [ALL]
+    mem_limit: 128m
+    environment:
+      MQTT_HEALTH_PASSWORD: ${MQTT_HEALTH_PASSWORD:?run pnpm run setup first}
+    # 127.0.0.1 = only this computer can connect
+    ports: ["127.0.0.1:${MQTT_PORT:-8883}:8883"]
+    tmpfs: ["/run/mosquitto:uid=1883,gid=1883,mode=0700"]
+    volumes:
+      - ./infra/mosquitto/mosquitto.conf:/config/mosquitto.conf:ro
+      - ./infra/mosquitto/start.sh:/config/start.sh:ro
+      - ./infra/mosquitto/generated/passwd:/config/generated/passwd:ro
+      - ./infra/mosquitto/generated/acl:/config/generated/acl:ro
+      - ./infra/mosquitto/generated/server.crt:/config/generated/server.crt:ro
+      - ./infra/mosquitto/generated/server.key:/config/generated/server.key:ro
+      - ./infra/mosquitto/generated/ca.crt:/config/generated/ca.crt:ro
+      - mosquitto-data:/mosquitto/data
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h localhost -p 8883 --cafile /config/generated/ca.crt -u svc-health -P \"$$MQTT_HEALTH_PASSWORD\" -t '$$SYS/broker/uptime' -C 1 -W 3 >/dev/null"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+      start_interval: 2s
+
+  postgres:
+    <<: *common
+    image: postgres:17-alpine
+    mem_limit: 512m
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ${DB_NAME:?run pnpm run setup first}
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?run pnpm run setup first}
+      DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:?run pnpm run setup first}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?run pnpm run setup first}
+    ports: ["127.0.0.1:${DB_PORT:-5433}:5432"]
+    volumes:
+      - ./infra/postgres:/docker-entrypoint-initdb.d:ro
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d \"$$POSTGRES_DB\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+      start_interval: 2s
+
+volumes:
+  mosquitto-data:
+  postgres-data:
