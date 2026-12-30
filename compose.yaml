@@ -40,7 +40,7 @@ services:
 
   postgres:
     <<: *common
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     mem_limit: 512m
     environment:
       POSTGRES_USER: postgres
