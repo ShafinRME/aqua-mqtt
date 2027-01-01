@@ -5,7 +5,7 @@
   "type": "module",
   "dependencies": {
     "@aqua/contracts": "workspace:*",
-    "@fontsource/b612": "^5.2.5",
+    "@fontsource/b612": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
